@@ -1,0 +1,95 @@
+# slack-tidy configuration. Every option is commented and shows its default.
+# Precedence: CLI flag > env var > this file > default.
+# Any key can be set with SLACK_TIDY_<SECTION>_<KEY>, e.g. SLACK_TIDY_ARCHIVE_GRACE_DAYS=14.
+# Copy this file to slack-tidy.yml (done by bin/setup) or point --config / SLACK_TIDY_CONFIG at it.
+
+# Where the cache, audit log and (by default) nothing else live. Env: SLACK_TIDY_DATA_DIR
+# data_dir: .slack-tidy
+# Where `plan` writes HTML reports and `cleanup apply` writes exports.
+# reports_dir: ./reports
+# exports_dir: ./exports
+# Max age of cached scan data before an automatic rescan (30m, 24h, 7d).
+# max_age: 24h
+# Max write actions per run (default: archive.max_actions_per_run).
+# limit: 50
+
+archive:
+  # No messages of any kind for this many days: the channel is warned.
+  # inactive_days: 90
+  # No human messages for this many days, but bots posted: listed as bot-only.
+  # human_inactive_days: 90
+  # Days between the warning and the archive.
+  # grace_days: 7
+  # After a keep signal, do not warn again for this many days.
+  # keep_cooldown_days: 90
+  # Never warn channels younger than this.
+  # min_channel_age_days: 30
+  # Allow adding the bot to private channels (admin token) so it can warn them.
+  # invite_bot_to_private: false
+  # Also warn bot-only channels (or use --include-bot-only).
+  # warn_bot_only: false
+  # Cap on warnings or archives per run.
+  # max_actions_per_run: 50
+  # Path to an ERB template for the warning. Variables: last_activity_date, archive_date, channel_name, grace_days.
+  # warning_template: null
+
+# Applied to archive, merge and cleanup. Excluded channels are shown in reports and never written to.
+exclusions:
+  # The workspace default channel.
+  # general_channel: true
+  # Slack Connect channels.
+  # shared_externally: true
+  # Glob patterns on channel names.
+  # names: ["announce-*", "it-*", "legal-*", "hr-*"]
+  # Channel IDs.
+  # ids: []
+  # Never touch channels with at least this many members, e.g. 500.
+  # min_members: null
+
+cleanup:
+  rules:
+    zero_member_private:
+      # Private channels with zero members (needs the admin token).
+      # enabled: true
+
+analytics:
+  # Daily analytics files aggregated for message counts (Enterprise only).
+  # lookback_days: 30
+
+cache:
+  # Keep sampled message text in the cache. Off by default: only a hash is stored.
+  # store_messages: false
+
+http:
+  # connect_timeout: 10
+  # read_timeout: 60
+  # llm_read_timeout: 180
+  # max_attempts: 5
+  # tier2_concurrency: 1
+  # tier3_concurrency: 3
+
+llm:
+  # Force a provider: bedrock, anthropic or none. Env: SLACK_TIDY_LLM_PROVIDER
+  # provider: null
+  # max_channels_per_run: 1000
+  # concurrency: 4
+  # Ask before running an analysis estimated above this many tokens (--yes skips the question).
+  # confirm_above_tokens: 2000000
+
+merge:
+  # Recent human messages sampled per channel.
+  # sample_messages: 50
+  # sample_days: 90
+  # max_chars_per_message: 500
+  # Cap on the sample per channel (chars / 4).
+  # max_tokens_per_channel: 3000
+  # Pairs scoring above this are clustered.
+  # pair_threshold: 0.35
+  # max_cluster_size: 6
+  # Candidate pairs per channel from member overlap.
+  # top_k_overlap: 10
+  # weights:
+  #   member_jaccard: 0.35
+  #   member_containment: 0.25
+  #   tag_jaccard: 0.25
+  #   name_similarity: 0.15
