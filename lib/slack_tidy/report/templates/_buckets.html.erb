@@ -1,0 +1,12 @@
+<nav class="tabs" role="tablist">
+  <% report[:buckets].each_with_index do |bucket, index| %>
+    <button type="button" role="tab" class="tab<%= " active" if index.zero? %>" data-tab="b-<%= h(bucket[:id]) %>"><%= h(bucket[:title]) %> <span class="count"><%= bucket[:rows].size %></span></button>
+  <% end %>
+</nav>
+<% report[:buckets].each_with_index do |bucket, index| %>
+  <section class="panel<%= " active" if index.zero? %>" id="b-<%= h(bucket[:id]) %>">
+    <h2><%= h(bucket[:title]) %> <span class="count"><%= bucket[:rows].size %></span></h2>
+    <p class="muted"><%= h(bucket[:description]) %></p>
+    <%= table(bucket[:id], bucket[:rows]) %>
+  </section>
+<% end %>

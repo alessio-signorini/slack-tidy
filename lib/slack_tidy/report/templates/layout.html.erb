@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= h(report[:title]) %> - <%= h(report[:team_name] || "Slack") %></title>
+<style>
+<%= asset("report.css") %>
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><%= h(report[:title]) %></h1>
+  <p class="muted">
+    <%= h(report[:team_name] || "Slack workspace") %>
+    <% if report[:team_id] %>(<%= h(report[:team_id]) %>)<% end %>
+    &middot; generated <%= h(report[:generated_at]) %>
+    &middot; command <code>slack-tidy <%= h(report[:command]) %></code>
+  </p>
+  <% if report[:dry_run] %><div class="banner dry">DRY RUN: this report was produced with --dry-run. No changes were made.</div><% end %>
+  <% if report[:banner] %><div class="banner warn"><%= h(report[:banner]) %></div><% end %>
+  <% report[:notes].to_a.each do |note| %><div class="banner warn"><%= h(note) %></div><% end %>
+  <div class="badges">
+    <% report[:capabilities].to_h.each do |name, entry| %>
+      <span class="badge <%= badge_class(entry[:status]) %>" title="<%= h(capability_title(entry)) %>"><%= entry[:status].to_s == "available" ? "✓" : "⚠" %> <%= h(name) %></span>
+    <% end %>
+  </div>
+  <% if report[:llm_provider] %>
+    <p class="muted">LLM: <%= h(report[:llm_provider][:provider]) %>
+      (<%= h(report[:llm_provider][:models].to_h.map { |tier, id| "#{tier}=#{id}" }.join(", ")) %>)</p>
+  <% else %>
+    <p class="muted">LLM: none configured</p>
+  <% end %>
+  <details class="muted"><summary>Config summary</summary>
+    <ul><% report[:config_summary].to_h.each do |key, value| %><li><code><%= h(key) %></code>: <%= h(value.inspect) %></li><% end %></ul>
+  </details>
+</header>
+<main>
+<%= body %>
+</main>
+<script>
+<%= asset("report.js") %>
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<div class="tablewrap" data-table="<%= h(table_id) %>">
+  <div class="tools">
+    <input type="search" class="filter" placeholder="Filter rows…" aria-label="Filter rows">
+    <button type="button" class="copyids">Copy IDs</button>
+    <span class="copied muted"></span>
+  </div>
+  <% if rows.empty? %>
+    <p class="muted">No channels.</p>
+  <% else %>
+  <table class="sortable">
+    <thead><tr>
+      <th data-type="text">Channel</th><th data-type="text">ID</th><th data-type="text">Visibility</th>
+      <th data-type="num">Members</th><th data-type="text">Created</th><th data-type="text">Last activity</th>
+      <th data-type="text">Last human</th><th data-type="text">Last bot</th><th data-type="text">Human / bot</th>
+      <th data-type="text">Source</th><th data-type="text">Reason</th>
+    </tr></thead>
+    <tbody>
+    <% rows.each do |row| %>
+      <tr data-id="<%= h(row[:channel_id]) %>">
+        <td data-sort="<%= sort_value(row[:name]) %>"><%= channel_cell(row) %></td>
+        <td data-sort="<%= sort_value(row[:channel_id]) %>"><code><%= h(row[:channel_id]) %></code></td>
+        <td data-sort="<%= row[:private] ? "private" : "public" %>"><%= row[:private] ? "private" : "public" %></td>
+        <td data-sort="<%= sort_value(row[:members]) %>"><%= h(row[:members] || "-") %></td>
+        <td data-sort="<%= sort_value(row[:created]) %>"><%= h(row[:created] || "-") %></td>
+        <td data-sort="<%= sort_value(row[:last_activity]) %>"><%= h(row[:last_activity] || "-") %></td>
+        <td data-sort="<%= sort_value(row[:last_human]) %>"><%= h(row[:last_human] || "-") %></td>
+        <td data-sort="<%= sort_value(row[:last_bot]) %>"><%= h(row[:last_bot] || "-") %></td>
+        <td data-sort="<%= row[:human_count].to_i + row[:bot_count].to_i %>"><%= h(count_text(row)) %></td>
+        <td data-sort="<%= sort_value(row[:source]) %>"><%= source_badge(row[:source]) %></td>
+        <td data-sort="<%= sort_value(row[:reason]) %>"><%= h(reason_text(row)) %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+  <% end %>
+</div>

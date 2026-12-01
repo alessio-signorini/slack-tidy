@@ -1,0 +1,77 @@
+<nav class="tabs" role="tablist">
+  <% report[:clusters].each_with_index do |cluster, index| %>
+    <button type="button" role="tab" class="tab<%= " active" if index.zero? %>" data-tab="c-<%= cluster[:id] %>">Cluster <%= cluster[:id] %> <span class="count"><%= cluster[:channels].size %></span></button>
+  <% end %>
+  <button type="button" role="tab" class="tab<%= " active" if report[:clusters].empty? %>" data-tab="misused">Misused <span class="count"><%= report[:misused].size %></span></button>
+</nav>
+<% report[:clusters].each_with_index do |cluster, index| %>
+  <section class="panel<%= " active" if index.zero? %>" id="c-<%= cluster[:id] %>">
+    <h2>
+      <%= h((cluster[:recommendation] || "suggestion").tr("_", " ")) %>
+      <% if cluster[:proposed_name] %>as <code>#<%= h(cluster[:proposed_name]) %></code><% end %>
+      <%= confidence_badge(cluster[:confidence]) %>
+    </h2>
+    <% if cluster[:reason] %><p><%= h(cluster[:reason]) %></p><% end %>
+    <% if cluster[:llm_failed] %><p class="banner warn">The LLM judgment failed (<%= h(cluster[:llm_error]) %>). Showing heuristic data only.</p><% end %>
+    <% if cluster[:target_channel_id] %><p class="muted">Target channel: <code><%= h(cluster[:target_channel_id]) %></code></p><% end %>
+    <div class="tablewrap" data-table="cluster-<%= cluster[:id] %>">
+      <div class="tools">
+        <input type="search" class="filter" placeholder="Filter rows…" aria-label="Filter rows">
+        <button type="button" class="copyids">Copy IDs</button><span class="copied muted"></span>
+      </div>
+      <table class="sortable">
+        <thead><tr>
+          <th data-type="text">Channel</th><th data-type="num">Members</th><th data-type="text">Created</th>
+          <th data-type="text">Last human</th><th data-type="text">Human / bot</th><th data-type="text">Summary</th>
+          <th data-type="text">Tags</th><th data-type="text">Source</th>
+        </tr></thead>
+        <tbody>
+        <% cluster[:channels].each do |row| %>
+          <tr data-id="<%= h(row[:channel_id]) %>">
+            <td data-sort="<%= sort_value(row[:name]) %>"><%= channel_cell(row) %><br><code><%= h(row[:channel_id]) %></code></td>
+            <td data-sort="<%= sort_value(row[:members]) %>"><%= h(row[:members] || "-") %></td>
+            <td data-sort="<%= sort_value(row[:created]) %>"><%= h(row[:created] || "-") %></td>
+            <td data-sort="<%= sort_value(row[:last_human]) %>"><%= h(row[:last_human] || "-") %></td>
+            <td data-sort="<%= row[:human_count].to_i + row[:bot_count].to_i %>"><%= h(count_text(row)) %></td>
+            <td data-sort="<%= sort_value(row[:summary]) %>"><%= h(row[:summary] || "-") %><% if row[:low_evidence] %> <span class="badge warn">low evidence</span><% end %></td>
+            <td data-sort="<%= sort_value(row[:tags].to_a.join(" ")) %>"><%= tags_html(row) %></td>
+            <td data-sort="<%= sort_value(row[:source]) %>"><%= source_badge(row[:source]) %></td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+    <h3>Member overlap</h3>
+    <div class="viz"><%= cluster_overlap(cluster) %></div>
+    <h3>Activity (sampled messages per week)</h3>
+    <table class="spark-table">
+      <% cluster[:channels].each do |row| %>
+        <tr><td># <%= h(row[:name]) %></td><td><%= sparkline(cluster, row) %></td></tr>
+      <% end %>
+    </table>
+  </section>
+<% end %>
+<section class="panel<%= " active" if report[:clusters].empty? %>" id="misused">
+  <h2>Channels whose name does not fit their content <span class="count"><%= report[:misused].size %></span></h2>
+  <% if report[:misused].empty? %>
+    <p class="muted">None found<%= " (needs an LLM)" if report[:banner] %>.</p>
+  <% else %>
+    <div class="tablewrap" data-table="misused">
+      <div class="tools"><input type="search" class="filter" placeholder="Filter rows…" aria-label="Filter rows">
+        <button type="button" class="copyids">Copy IDs</button><span class="copied muted"></span></div>
+      <table class="sortable">
+        <thead><tr><th data-type="text">Channel</th><th data-type="text">Note</th><th data-type="text">Suggested name</th><th data-type="text">Source</th></tr></thead>
+        <tbody>
+        <% report[:misused].each do |row| %>
+          <tr data-id="<%= h(row[:channel_id]) %>">
+            <td data-sort="<%= sort_value(row[:name]) %>"><%= channel_cell(row) %><br><code><%= h(row[:channel_id]) %></code></td>
+            <td data-sort="<%= sort_value(row[:misuse_note]) %>"><%= h(row[:misuse_note] || "-") %></td>
+            <td data-sort="<%= sort_value(row[:suggested_name]) %>"><%= h(row[:suggested_name] || "-") %></td>
+            <td data-sort="<%= sort_value(row[:source]) %>"><%= source_badge(row[:source]) %></td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</section>
