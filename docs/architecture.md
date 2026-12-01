@@ -80,4 +80,3 @@ Everything in `BUILD.md` is implemented except the items below.
 - **Zero-member rule** trusts the member count from the inventory and does not re-read the member list before listing a candidate.
 - **`runs` table** is created but not used yet.
 - **Docker image** was written but `docker build` could not be run in the development environment (no Docker available). CI runs rubocop and rspec only.
-- **No git history.** The workspace was not a git repository, so the phases were not committed.
