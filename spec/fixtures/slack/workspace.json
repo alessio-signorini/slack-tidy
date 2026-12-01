@@ -1,0 +1,175 @@
+{
+  "team": {
+    "team_id": "T1",
+    "team": "Example",
+    "enterprise_id": "E1"
+  },
+  "bot": {
+    "user_id": "U_TIDY",
+    "bot_id": "B_TIDY"
+  },
+  "channels": [
+    {
+      "id": "C_GEN",
+      "name": "general",
+      "general": true,
+      "created_days_ago": 900,
+      "members": [
+        "U1",
+        "U2",
+        "U3"
+      ],
+      "human_days_ago": 1,
+      "human_count": 20
+    },
+    {
+      "id": "C_ACTIVE",
+      "name": "proj-alpha",
+      "created_days_ago": 300,
+      "members": [
+        "U1",
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "human_days_ago": 2,
+      "human_count": 12,
+      "bot_days_ago": 1,
+      "bot_count": 3
+    },
+    {
+      "id": "C_STALE",
+      "name": "old-project",
+      "created_days_ago": 500,
+      "members": [
+        "U1",
+        "U2"
+      ],
+      "human_days_ago": 200,
+      "human_count": 4,
+      "join_days_ago": 1
+    },
+    {
+      "id": "C_BOTONLY",
+      "name": "bot-feed",
+      "created_days_ago": 400,
+      "members": [
+        "U1"
+      ],
+      "human_days_ago": 150,
+      "human_count": 3,
+      "bot_days_ago": 1,
+      "bot_count": 40,
+      "bot_name": "ci-bot"
+    },
+    {
+      "id": "C_NEW",
+      "name": "fresh-start",
+      "created_days_ago": 5,
+      "members": [
+        "U1"
+      ]
+    },
+    {
+      "id": "C_IT",
+      "name": "it-helpdesk",
+      "created_days_ago": 800,
+      "members": [
+        "U1",
+        "U2"
+      ],
+      "human_days_ago": 300,
+      "human_count": 2
+    },
+    {
+      "id": "C_SHARED",
+      "name": "partner-sync",
+      "shared": true,
+      "created_days_ago": 600,
+      "members": [
+        "U1",
+        "U2"
+      ],
+      "human_days_ago": 300,
+      "human_count": 2
+    },
+    {
+      "id": "C_PRIVSTALE",
+      "name": "secret-old",
+      "private": true,
+      "created_days_ago": 700,
+      "members": [
+        "U1",
+        "U2"
+      ],
+      "human_days_ago": 250,
+      "human_count": 5
+    },
+    {
+      "id": "C_EMPTYPRIV",
+      "name": "empty-private",
+      "private": true,
+      "bot_member": false,
+      "created_days_ago": 700,
+      "members": [],
+      "human_days_ago": 400,
+      "human_count": 1
+    },
+    {
+      "id": "C_READY",
+      "name": "warned-stale",
+      "created_days_ago": 600,
+      "members": [
+        "U1",
+        "U2"
+      ],
+      "human_days_ago": 200,
+      "human_count": 3,
+      "warning": {
+        "days_ago": 10
+      }
+    },
+    {
+      "id": "C_GRACE",
+      "name": "grace-stale",
+      "created_days_ago": 600,
+      "members": [
+        "U1",
+        "U2"
+      ],
+      "human_days_ago": 200,
+      "human_count": 3,
+      "warning": {
+        "days_ago": 3
+      }
+    },
+    {
+      "id": "C_KEPT",
+      "name": "kept-stale",
+      "created_days_ago": 600,
+      "members": [
+        "U1",
+        "U2"
+      ],
+      "human_days_ago": 200,
+      "human_count": 3,
+      "warning": {
+        "days_ago": 10,
+        "reactions": [
+          "U2"
+        ]
+      }
+    },
+    {
+      "id": "C_BOTONLYPRIV",
+      "name": "bot-only-private",
+      "private": true,
+      "created_days_ago": 400,
+      "members": [
+        "U_TIDY"
+      ],
+      "human_days_ago": 5,
+      "human_count": 2
+    }
+  ]
+}
