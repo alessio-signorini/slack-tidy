@@ -1,0 +1,60 @@
+plugins:
+  - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  SuggestExtensions: false
+  Exclude:
+    - vendor/**/*
+    - .slack-tidy/**/*
+
+Style/Documentation:
+  Enabled: false
+Metrics/MethodLength:
+  Max: 35
+Metrics/AbcSize:
+  Max: 50
+  Exclude:
+    - lib/slack_tidy/report/svg.rb
+Metrics/ClassLength:
+  Max: 250
+Metrics/CyclomaticComplexity:
+  Max: 16
+Metrics/PerceivedComplexity:
+  Max: 16
+Metrics/ParameterLists:
+  Max: 8
+Metrics/BlockLength:
+  Exclude:
+    - spec/**/*
+    - lib/slack_tidy/cli/**/*
+RSpec/ExampleLength:
+  Max: 20
+RSpec/NestedGroups:
+  Max: 4
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+Style/OneClassPerFile:
+  Exclude:
+    - lib/slack_tidy/cli.rb
+RSpec/MultipleExpectations:
+  Max: 8
+Layout/LineLength:
+  Max: 165
+  Exclude:
+    - lib/slack_tidy/report/svg.rb
+Naming/MethodParameterName:
+  MinNameLength: 1
+Naming/AccessorMethodName:
+  Enabled: false
+Style/MultilineBlockChain:
+  Enabled: false
+RSpec/InstanceVariable:
+  Enabled: false
+RSpec/MultipleMemoizedHelpers:
+  Max: 8
+RSpec/DescribeClass:
+  Exclude:
+    - spec/slack_tidy/example_config_spec.rb
+    - spec/slack_tidy/manifest_spec.rb
