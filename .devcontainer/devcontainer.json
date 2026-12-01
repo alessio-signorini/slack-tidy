@@ -1,0 +1,70 @@
+{
+  "name": "slack-tidy",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".",
+    "args": {
+      "HTTP_PROXY": "${localEnv:HTTP_PROXY}",
+      "HTTPS_PROXY": "${localEnv:HTTPS_PROXY}",
+      "NO_PROXY": "${localEnv:NO_PROXY}",
+      "http_proxy": "${localEnv:http_proxy}",
+      "https_proxy": "${localEnv:https_proxy}",
+      "no_proxy": "${localEnv:no_proxy}"
+    }
+  },
+  "initializeCommand": "touch .env",
+  "runArgs": ["--env-file", "${localWorkspaceFolder}/.env"],
+  "remoteEnv": {
+    "HTTP_PROXY": "${localEnv:HTTP_PROXY}",
+    "HTTPS_PROXY": "${localEnv:HTTPS_PROXY}",
+    "NO_PROXY": "${localEnv:NO_PROXY}",
+    "http_proxy": "${localEnv:http_proxy}",
+    "https_proxy": "${localEnv:https_proxy}",
+    "no_proxy": "${localEnv:no_proxy}",
+    "SSL_CERT_FILE": "${localEnv:SSL_CERT_FILE}",
+    "SLACK_BOT_TOKEN": "${localEnv:SLACK_BOT_TOKEN}",
+    "SLACK_ADMIN_TOKEN": "${localEnv:SLACK_ADMIN_TOKEN}",
+    "SLACK_DISCOVERY_TOKEN": "${localEnv:SLACK_DISCOVERY_TOKEN}",
+    "SLACK_CREDENTIALS_VIA_PROXY": "${localEnv:SLACK_CREDENTIALS_VIA_PROXY}",
+    "SLACK_TOKEN_ROLES": "${localEnv:SLACK_TOKEN_ROLES}",
+    "SLACK_PROXY": "${localEnv:SLACK_PROXY}",
+    "SLACK_TIDY_CONFIG": "${localEnv:SLACK_TIDY_CONFIG}",
+    "SLACK_TIDY_DATA_DIR": "${localEnv:SLACK_TIDY_DATA_DIR}",
+    "SLACK_TIDY_CA_BUNDLE": "${localEnv:SLACK_TIDY_CA_BUNDLE}",
+    "SLACK_TIDY_LLM_PROVIDER": "${localEnv:SLACK_TIDY_LLM_PROVIDER}",
+    "SLACK_TIDY_DEBUG_BODIES": "${localEnv:SLACK_TIDY_DEBUG_BODIES}",
+    "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
+    "ANTHROPIC_BASE_URL": "${localEnv:ANTHROPIC_BASE_URL}",
+    "ANTHROPIC_CREDENTIALS_VIA_PROXY": "${localEnv:ANTHROPIC_CREDENTIALS_VIA_PROXY}",
+    "ANTHROPIC_MODEL_FAST": "${localEnv:ANTHROPIC_MODEL_FAST}",
+    "ANTHROPIC_MODEL_SMART": "${localEnv:ANTHROPIC_MODEL_SMART}",
+    "ANTHROPIC_PROXY": "${localEnv:ANTHROPIC_PROXY}",
+    "BEDROCK_REGION": "${localEnv:BEDROCK_REGION}",
+    "BEDROCK_ENDPOINT": "${localEnv:BEDROCK_ENDPOINT}",
+    "BEDROCK_AUTH": "${localEnv:BEDROCK_AUTH}",
+    "BEDROCK_MODEL_FAST": "${localEnv:BEDROCK_MODEL_FAST}",
+    "BEDROCK_MODEL_SMART": "${localEnv:BEDROCK_MODEL_SMART}",
+    "BEDROCK_PROXY": "${localEnv:BEDROCK_PROXY}",
+    "AWS_ACCESS_KEY_ID": "${localEnv:AWS_ACCESS_KEY_ID}",
+    "AWS_SECRET_ACCESS_KEY": "${localEnv:AWS_SECRET_ACCESS_KEY}",
+    "AWS_SESSION_TOKEN": "${localEnv:AWS_SESSION_TOKEN}",
+    "AWS_PROFILE": "${localEnv:AWS_PROFILE}",
+    "AWS_REGION": "${localEnv:AWS_REGION}"
+  },
+  // Mounts ~/.aws read-only. Remove this mount on hosts without ~/.aws,
+  // otherwise the container fails to start.
+  "mounts": [
+    "source=${localEnv:HOME}/.aws,target=/home/vscode/.aws,type=bind,readonly,consistency=cached"
+  ],
+  "postCreateCommand": "bin/setup",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Shopify.ruby-lsp",
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}

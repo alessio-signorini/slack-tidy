@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if [ -f Gemfile ]; then
+  bundle install
+else
+  echo "No Gemfile yet; skipping bundle install."
+fi
+
+mkdir -p "${SLACK_TIDY_DATA_DIR:-.slack-tidy}"
+
+if [ ! -f slack-tidy.yml ] && [ -f slack-tidy.example.yml ]; then
+  cp slack-tidy.example.yml slack-tidy.yml
+fi
+
+if [ ! -f .env ] && [ -f .env.example ]; then
+  cp .env.example .env
+fi
+
+echo "Setup complete."

@@ -1,0 +1,13 @@
+.env
+.slack-tidy/
+/data/
+reports/
+exports/
+slack-tidy.yml
+.devcontainer/certs/*
+!.devcontainer/certs/.gitkeep
+/vendor/bundle
+/.bundle/
+/coverage/
+*.gem
+.DS_Store
